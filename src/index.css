@@ -1,0 +1,212 @@
+/* ========================================
+   1. CSS RESET
+======================================== */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--text);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ========================================
+   2. DESIGN TOKENS
+======================================== */
+
+:root {
+  --font-sans: Inter, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --font-mono: "SFMono-Regular", Consolas, monospace;
+
+  --container-width: 1120px;
+  --page-padding: 32px;
+
+  --transition: 0.25s ease;
+
+  color-scheme: dark;
+}
+
+/* ========================================
+   3. DARK THEME (DEFAULT)
+======================================== */
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0b1120;
+  --bg-secondary: #0f172a;
+  --bg-card: #111c31;
+  --bg-surface: #1a2a43;
+
+  --text: #cbd5e1;
+  --text-heading: #f8fafc;
+  --text-muted: #94A3B8;
+
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --accent-light: #bfdbfe;
+  --text-on-accent: #0b1120;
+
+  --border: rgba(148, 163, 184, 0.12);
+  --border-hover: rgba(96, 165, 250, 0.35);
+
+  --shadow: 0 12px 32px rgba(2, 8, 23, 0.35);
+}
+
+/* ========================================
+   4. LIGHT THEME
+======================================== */
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #F8FAFC;
+  --bg-secondary: #F1F5F9;
+  --bg-card: #FFFFFF;
+  --bg-surface: #EAF2FE;
+
+  --text: #475569;
+  --text-heading: #0F172A;
+  --text-muted: #64748B;
+
+  --accent: #2563EB;
+  --accent-hover: #1D4ED8;
+  --accent-light: #3B82F6;
+  --text-on-accent: #FFFFFF;
+
+  --border: #E2E8F0;
+  --border-hover: rgba(37, 99, 235, 0.3);
+
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+}
+
+/* ========================================
+   5. GLOBAL STYLES
+======================================== */
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--text-heading);
+  font-family: var(--font-sans);
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: clamp(2.75rem, 6vw, 4.5rem);
+  letter-spacing: -0.055em;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  letter-spacing: -0.035em;
+}
+
+h3 {
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+p {
+  color: var(--text);
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--text-on-accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* ========================================
+   6. RESPONSIVE GLOBAL SETTINGS
+======================================== */
+
+@media (max-width: 768px) {
+  :root {
+    --page-padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
